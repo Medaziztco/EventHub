@@ -1,13 +1,23 @@
 <h2>Liste des événements</h2>
+<p>Nombre de favoris : {{ nombreFavoris() }}</p>
+<input type="text" placeholder="Rechercher un événement..." [(ngModel)]="recherche"/>
+<select [(ngModel)]="categorieSelectionnee">
+  <option value="">Toutes les catégories</option>
+  <option value="atelier">Atelier</option>
+  <option value="conference">Conférence</option>
+  <option value="competition">Compétition</option>
+  <option value="sortie">Sortie</option>
+</select>
+<select [(ngModel)]="triSelectionne">
+  <option value="">Ordre par défaut</option>
+  <option value="dateAsc">Date croissante</option>
+  <option value="dateDesc">Date décroissante</option>
+  <option value="places">Places disponibles</option>
+</select>
 <div class="liste">
-  @for (evenement of evenements(); track evenement.id) {
-    <a [routerLink]="['/evenements', evenement.id]"><article>
-      <h3>{{evenement.titre}}</h3>
-      <p>{{evenement.club}}</p>
-      <p>{{evenement.lieu}}</p>
-      <p>{{evenement.date|date:'dd/MM/yyyy' }}</p>
-    </article></a>
-  } @empty{
-    <p>Aucun evenement disponible.</p>
+ @for (evenement of evenements() | filtreEvenements: recherche : categorieSelectionnee | triEvenements: triSelectionne; track evenement.id) {
+    <app-carte-evenement [evenement]="evenement" (favori)="ajouterFavori()" />
+  } @empty {
+     <p>Aucun événement ne correspond à votre recherche.</p>
   }
 </div>

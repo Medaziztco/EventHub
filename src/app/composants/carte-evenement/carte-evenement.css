@@ -1,0 +1,21 @@
+.badge {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+}
+.atelier {
+  background-color: blue;
+}
+.conference {
+  background-color: purple;
+}
+.competition {
+  background-color: orange;
+}
+.sortie {
+  background-color: green;
+}
+.termine {
+  opacity: 0.5;
+  filter: grayscale(100%);
+}
