@@ -20,12 +20,6 @@ export class EvenementsService {
   }
 
   modifierPlacesReservees(id: number, nombre: number): void {
-    this.listeEvenements.update(liste =>
-      liste.map(e =>
-        e.id === id
-          ? { ...e, placesReservees: e.placesReservees + nombre }
-          : e
-      )
-    );
+    this.listeEvenements.update(liste =>liste.map(e=>e.id===id?{...e,placesReservees:e.placesReservees+nombre}:e));
   }
 }

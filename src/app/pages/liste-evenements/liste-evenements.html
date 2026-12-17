@@ -1,0 +1,13 @@
+<h2>Liste des événements</h2>
+<div class="liste">
+  @for (evenement of evenements(); track evenement.id) {
+    <a [routerLink]="['/evenements', evenement.id]"><article>
+      <h3>{{evenement.titre}}</h3>
+      <p>{{evenement.club}}</p>
+      <p>{{evenement.lieu}}</p>
+      <p>{{evenement.date|date:'dd/MM/yyyy' }}</p>
+    </article></a>
+  } @empty{
+    <p>Aucun evenement disponible.</p>
+  }
+</div>
