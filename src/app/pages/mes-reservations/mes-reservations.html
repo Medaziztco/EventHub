@@ -1,0 +1,18 @@
+<h2>Mes réservations</h2>
+@if (utilisateur()) {
+  @for (reservation of reservations(); track reservation.id) {
+    @if (reservation.email === utilisateur()!.email) {
+      <div>
+        <p>Événement ID : {{ reservation.evenementId }}</p>
+        <p>Nombre de places : {{ reservation.nbPlaces }}</p>
+        <p>Téléphone : {{ reservation.telephone }}</p>
+        <p>Date réservation : {{ reservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}</p>
+        <button (click)="annuler(reservation.id, reservation.evenementId, reservation.nbPlaces)">
+            Annuler la réservation
+        </button>
+      </div>
+    }
+  } @empty {
+    <p>Aucune réservation trouvée.</p>
+  }
+}
