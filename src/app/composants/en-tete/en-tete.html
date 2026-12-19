@@ -2,5 +2,8 @@
   <h2>EventHub</h2>
   <nav>
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    @if (utilisateur()?.role === 'organisateur') {
+      <a routerLink="/organisateur/nouveau" routerLinkActive="active">Nouvel événement</a>
+    }
   </nav>
 </header>

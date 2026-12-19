@@ -23,24 +23,19 @@ utilisateur = this.session.utilisateur;
 dejaInscrit = computed(() => {
   const event = this.evenement();
   const user = this.utilisateur();
-
   if (!event || !user) {
     return false;
   }
-
   return this.reservationsService.reservations().some(
     r => r.evenementId === event.id && r.email === user.email
   );
 });
-
 evenementComplet = computed(() => {
   const event = this.evenement();
   return !event || event.placesReservees >= event.capacite;
 });
-
 evenementPasse = computed(() => {
   const event = this.evenement();
   return !event || new Date(event.date).getTime() < Date.now();
 });
-  
 }

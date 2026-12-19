@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -43,6 +42,8 @@ export class Connexion {
     }
     if (utilisateur) {
       this.session.connecter(utilisateur);
+      console.log('Utilisateur connecté:', utilisateur);
+console.log('Est organisateur:', this.session.estOrganisateur());
       this.erreur = false;
       const retour = this.route.snapshot.queryParamMap.get('retour') || '/evenements';
       this.router.navigateByUrl(retour);
