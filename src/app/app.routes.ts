@@ -35,5 +35,8 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/nouvel-evenement/nouvel-evenement').then(m => m.NouvelEvenement),
         canActivate: [organisateurGuard]
     },
-
+    {
+        path: '**',
+        loadComponent: () => import('./pages/introuvable/introuvable').then(m => m.Introuvable)
+    }
 ];
