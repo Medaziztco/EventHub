@@ -9,7 +9,19 @@ header {
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 20px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+nav button {
+  color: white;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
 }
 nav a.active {
   color: #38bdf8;

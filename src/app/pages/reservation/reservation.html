@@ -3,41 +3,59 @@
   <h3>{{ evenement.titre }}</h3>
   <p>Catégorie : {{ evenement.categorie }}</p>
   <p>Club : {{ evenement.club }}</p>
-  <p>Date : {{ evenement.date | date:'dd/MM/yyyy HH:mm' }}</p>
+  <p>Date : {{ evenement.date | date: 'dd/MM/yyyy HH:mm' }}</p>
   <p>Lieu : {{ evenement.lieu }}</p>
   <p>Places disponibles : {{ evenement.capacite - evenement.placesReservees }}</p>
- <form [formGroup]="formulaire" (ngSubmit)="confirmerReservation()">
+  <form [formGroup]="formulaire" (ngSubmit)="confirmerReservation()">
     <label>Nom complet</label>
-    <input type="text" formControlName="nomComplet">
-    @if (formulaire.get('nomComplet')?.touched && formulaire.get('nomComplet')?.invalid) {
+    <input type="text" formControlName="nomComplet" />
+    @if (
+      formulaire.controls.nomComplet.touched && formulaire.controls.nomComplet.hasError('required')
+    ) {
+      <p>Le nom complet est obligatoire.</p>
+    } @else if (
+      formulaire.controls.nomComplet.touched &&
+      formulaire.controls.nomComplet.hasError('nomComplet')
+    ) {
       <p>Veuillez saisir votre nom complet (au moins deux mots).</p>
     }
     <label>Téléphone</label>
-    <input type="text" formControlName="telephone">
+    <input type="text" formControlName="telephone" />
     @if (formulaire.get('telephone')?.touched && formulaire.get('telephone')?.invalid) {
       <p>Le téléphone doit contenir exactement 8 chiffres.</p>
     }
     <label>Nombre de places</label>
-    <input type="number" formControlName="nbPlaces">
-    @if (formulaire.get('nbPlaces')?.touched && formulaire.get('nbPlaces')?.invalid) {
-      <p>Choisissez entre 1 et 4 places.</p>
+    <input type="number" min="1" max="4" step="1" formControlName="nbPlaces" />
+    @if (
+      formulaire.controls.nbPlaces.touched &&
+      (formulaire.controls.nbPlaces.hasError('required') ||
+        formulaire.controls.nbPlaces.hasError('min') ||
+        formulaire.controls.nbPlaces.hasError('max') ||
+        formulaire.controls.nbPlaces.hasError('pattern'))
+    ) {
+      <p>Choisissez un nombre entier entre 1 et 4 places.</p>
     }
-    @if (formulaire.get('nbPlaces')?.hasError('placesIndisponibles')) {
+    @if (
+      formulaire.controls.nbPlaces.touched &&
+      formulaire.controls.nbPlaces.hasError('placesDisponibles')
+    ) {
       <p>Le nombre de places demandé dépasse les places disponibles.</p>
     }
     <label>
-      <input type="checkbox" formControlName="accepterReglement">
+      <input type="checkbox" formControlName="accepterReglement" />
       J'accepte le règlement.
     </label>
-    @if (formulaire.get('accepterReglement')?.touched && formulaire.get('accepterReglement')?.invalid) {
+    @if (
+      formulaire.get('accepterReglement')?.touched && formulaire.get('accepterReglement')?.invalid
+    ) {
       <p>Vous devez accepter le règlement.</p>
     }
     <button type="submit">Confirmer la réservation</button>
   </form>
-   @if (reservationConfirmee) {
-  <p>Votre réservation a été confirmée avec succès !</p>
-  <button type="button" (click)="allerMesReservations()">Voir mes réservations</button>
-}
- } @else {
+  @if (reservationConfirmee) {
+    <p>Votre réservation a été confirmée avec succès !</p>
+    <button type="button" (click)="allerMesReservations()">Voir mes réservations</button>
+  }
+} @else {
   <p>Événement introuvable.</p>
 }

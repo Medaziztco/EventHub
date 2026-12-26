@@ -1,63 +1,59 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Application Angular 22 de consultation et de réservation des événements des clubs étudiants.
 
-## Development server
+## Installation et lancement
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js et npm compatibles avec Angular CLI 22.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'application est disponible à l'adresse `http://localhost:4200`.
+
+## Comptes de démonstration
+
+| E-mail             | Mot de passe  | Rôle         |
+| ------------------ | ------------- | ------------ |
+| `etudiant@iset.tn` | `etudiant123` | Étudiant     |
+| `club@iset.tn`     | `club123`     | Organisateur |
+
+## Tests et build
 
 ```bash
-ng generate --help
+npm test -- --watch=false
+npm run build
 ```
 
-## Building
+## État des exigences fonctionnelles
 
-To build the project run:
+| Exigence                                            | État                    |
+| --------------------------------------------------- | ----------------------- |
+| EF-01 — Structure générale et navigation            | Réalisée                |
+| EF-02 — Liste et cartes d'événements                | Réalisée                |
+| EF-03 — Recherche, filtres, tri et état des places  | Réalisée                |
+| EF-04 — Détail d'un événement                       | Réalisée                |
+| EF-05 — Connexion et protection des routes          | Réalisée                |
+| EF-06 — Réservation de places                       | Réalisée                |
+| EF-07 — Consultation et annulation des réservations | Réalisée                |
+| EF-08 — Création d'un événement par un organisateur | Réalisée                |
+| EF-09 — Page introuvable                            | Réalisée                |
+| EF-10 — Bonus                                       | Aucun bonus sélectionné |
 
-```bash
-ng build
-```
+## Captures d'écran
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- [Liste des événements](docs/liste-evenements.png)
+- [Détail d'un événement](docs/detail-evenement.png)
+- [Formulaire de réservation](docs/reservation.png)
+- [Création d'un événement](docs/nouvel-evenement.png)
 
-## Running unit tests
+## Difficultés rencontrées
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Le partage des événements et des réservations entre les pages est géré par des services racine avec des signals, sans backend.
+- La protection des pages nécessite de distinguer les visiteurs, les étudiants et les organisateurs, tout en conservant la destination demandée après connexion.
 
-```bash
-ng test
-```
+## Limites connues
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Functional requirements
-
-- EF-08 — Event creation for organizers: implemented with a protected route, a reactive form, future-date and capacity validation, and navigation to the created event.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+L'authentification est simulée côté client. Les utilisateurs, événements créés et réservations sont conservés dans les services en mémoire et sont réinitialisés après un rechargement complet de l'application. Aucun serveur ni persistance `localStorage` n'est configuré.

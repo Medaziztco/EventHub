@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 @Pipe({
   name: 'etatPlaces',
   standalone: true,
-  pure: true
+  pure: true,
 })
 export class EtatPlacesPipe implements PipeTransform {
   transform(placesDisponibles: number, seuil: number = 5): string {

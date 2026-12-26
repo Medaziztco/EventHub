@@ -1,6 +1,6 @@
 <h2>Liste des événements</h2>
 <p>Nombre de favoris : {{ nombreFavoris() }}</p>
-<input type="text" placeholder="Rechercher un événement..." [(ngModel)]="recherche"/>
+<input type="text" placeholder="Rechercher un événement..." [(ngModel)]="recherche" />
 <select [(ngModel)]="categorieSelectionnee">
   <option value="">Toutes les catégories</option>
   <option value="atelier">Atelier</option>
@@ -15,9 +15,18 @@
   <option value="places">Places disponibles</option>
 </select>
 <div class="liste">
- @for (evenement of evenements() | filtreEvenements: recherche : categorieSelectionnee | triEvenements: triSelectionne; track evenement.id) {
-    <app-carte-evenement [evenement]="evenement" (favori)="ajouterFavori()" />
+  @for (
+    evenement of evenements()
+      | filtreEvenements: recherche : categorieSelectionnee
+      | triEvenements: triSelectionne;
+    track evenement.id
+  ) {
+    <app-carte-evenement
+      [evenement]="evenement"
+      [estFavori]="estFavori(evenement.id)"
+      (favori)="toggleFavori($event)"
+    />
   } @empty {
-     <p>Aucun événement ne correspond à votre recherche.</p>
+    <p>Aucun événement ne correspond à votre recherche.</p>
   }
 </div>

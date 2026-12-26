@@ -1,31 +1,30 @@
-
 @if (evenement(); as event) {
   <h2>{{ event.titre }}</h2>
   <p>{{ event.description }}</p>
   <p>Catégorie : {{ event.categorie }}</p>
   <p>Club : {{ event.club }}</p>
-  <p>Date : {{ event.date | date:'dd/MM/yyyy HH:mm' }}</p>
+  <p>Date : {{ event.date | date: 'dd/MM/yyyy HH:mm' }}</p>
   <p>Lieu : {{ event.lieu }}</p>
   <p>Capacité : {{ event.capacite }}</p>
   <p>Places réservées : {{ event.placesReservees }}</p>
   <p>{{ event.gratuit ? 'Gratuit' : 'Payant' }}</p>
   <div class="remplissage">
-  <div class="barre">
-    <div
-      class="progression" [style.width.%]="event.capacite > 0 ? event.placesReservees / event.capacite * 100 : 0">
+    <div class="barre">
+      <div
+        class="progression"
+        [style.width.%]="event.capacite > 0 ? (event.placesReservees / event.capacite) * 100 : 0"
+      ></div>
     </div>
-  </div>
-  <p>{{ event.placesReservees }} / {{ event.capacite }} places réservées</p>
-  <p>Places disponibles : {{ event.capacite - event.placesReservees | etatPlaces }}</p>
+    <p>{{ event.placesReservees }} / {{ event.capacite }} places réservées</p>
+    <p>Places disponibles : {{ event.capacite - event.placesReservees | etatPlaces }}</p>
 
-@if (dejaInscrit()) {
-  <p>Vous êtes déjà inscrit</p>
-} @else if(!evenementComplet()&&!evenementPasse()){
-  <a [routerLink]="['/evenements', event.id, 'reserver']"> Réserver </a>
-}
-</div>
+    @if (dejaInscrit()) {
+      <p>Vous êtes déjà inscrit</p>
+    } @else if (!evenementComplet() && !evenementPasse()) {
+      <a [routerLink]="['/evenements', event.id, 'reserver']"> Réserver </a>
+    }
+  </div>
 } @else {
   <h2>Événement introuvable</h2>
   <a routerLink="/evenements">Retour à la liste</a>
 }
-

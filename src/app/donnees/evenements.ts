@@ -1,197 +1,204 @@
 import { Evenement } from '../models/models';
 
 export const evenements: Evenement[] = [
+  {
+    id: 1,
 
-{
+    titre: 'Initiation à la robotique',
 
-id: 1,
+    description: 'Un atelier pratique pour découvrir la robotique.',
 
-titre: 'Initiation à la robotique',
+    categorie: 'atelier',
 
-description: 'Un atelier pratique pour découvrir la robotique.',
+    club: 'Club Robotique',
 
-categorie: 'atelier',
+    date: new Date('2026-12-20T14:00:00'),
 
-club: 'Club Robotique',
+    lieu: 'ISET Radès',
 
-date: new Date('2026-12-20T14:00:00'),
+    capacite: 30,
 
-lieu: 'ISET Radès',
+    placesReservees: 20,
 
-capacite: 30,
+    gratuit: true,
+  },
 
-placesReservees: 20,
+  {
+    id: 2,
 
-gratuit: true
+    titre: 'Conférence sur l’intelligence artificielle',
 
-},
+    description: 'Une conférence sur les nouvelles technologies.',
 
-{
+    categorie: 'conference',
 
-id: 2,
+    club: 'Club Informatique',
 
-titre: 'Conférence sur l’intelligence artificielle',
+    date: new Date('2026-12-22T10:00:00'),
 
-description: 'Une conférence sur les nouvelles technologies.',
+    lieu: 'Amphithéâtre ISET Radès',
 
-categorie: 'conference',
+    capacite: 100,
 
-club: 'Club Informatique',
+    placesReservees: 100,
 
-date: new Date('2026-12-22T10:00:00'),
+    gratuit: true,
+  },
 
-lieu: 'Amphithéâtre ISET Radès',
+  {
+    id: 3,
 
-capacite: 100,
+    titre: 'Compétition de programmation',
 
-placesReservees: 100,
+    description: 'Une compétition entre étudiants.',
 
-gratuit: true
+    categorie: 'competition',
 
-},
+    club: 'Club Informatique',
 
-{
+    date: new Date('2026-12-25T09:00:00'),
 
-id: 3,
+    lieu: 'Salle informatique',
 
-titre: 'Compétition de programmation',
+    capacite: 40,
 
-description: 'Une compétition entre étudiants.',
+    placesReservees: 39,
 
-categorie: 'competition',
+    gratuit: true,
+  },
 
-club: 'Club Informatique',
+  {
+    id: 4,
 
-date: new Date('2026-12-25T09:00:00'),
+    titre: 'Sortie à Sidi Bou Said',
 
-lieu: 'Salle informatique',
+    description: 'Une sortie culturelle entre étudiants.',
 
-capacite: 40,
+    categorie: 'sortie',
 
-placesReservees: 39,
+    club: 'Club Culturel',
 
-gratuit: true
+    date: new Date('2026-12-28T08:00:00'),
 
-},
+    lieu: 'Sidi Bou Said',
 
-{
+    capacite: 25,
 
-id: 4,
+    placesReservees: 10,
 
-titre: 'Sortie à Sidi Bou Said',
+    gratuit: false,
+  },
 
-description: 'Une sortie culturelle entre étudiants.',
+  {
+    id: 5,
 
-categorie: 'sortie',
+    titre: 'Atelier développement web',
 
-club: 'Club Culturel',
+    description: 'Découverte du développement avec Angular.',
 
-date: new Date('2026-12-28T08:00:00'),
+    categorie: 'atelier',
 
-lieu: 'Sidi Bou Said',
+    club: 'Club Informatique',
 
-capacite: 25,
+    date: new Date('2026-12-30T13:00:00'),
 
-placesReservees: 10,
+    lieu: 'Laboratoire informatique',
 
-gratuit: false
+    capacite: 20,
 
-},
+    placesReservees: 5,
 
-{
+    gratuit: true,
+  },
 
-id: 5,
+  {
+    id: 6,
 
-titre: 'Atelier développement web',
+    titre: 'Conférence cybersécurité',
 
-description: 'Découverte du développement avec Angular.',
+    description: 'Introduction aux principes de cybersécurité.',
 
-categorie: 'atelier',
+    categorie: 'conference',
 
-club: 'Club Informatique',
+    club: 'Club Cyber Security',
 
-date: new Date('2026-12-30T13:00:00'),
+    date: new Date('2027-01-05T11:00:00'),
 
-lieu: 'Laboratoire informatique',
+    lieu: 'ISET Radès',
 
-capacite: 20,
+    capacite: 80,
 
-placesReservees: 5,
+    placesReservees: 30,
 
-gratuit: true
+    gratuit: false,
+  },
 
-},
+  {
+    id: 7,
 
-{
+    titre: 'Tournoi de jeux vidéo',
 
-id: 6,
+    description: 'Un tournoi gaming entre les étudiants.',
 
-titre: 'Conférence cybersécurité',
+    categorie: 'competition',
 
-description: 'Introduction aux principes de cybersécurité.',
+    club: 'Club Gaming',
 
-categorie: 'conference',
+    date: new Date('2026-11-15T14:00:00'),
 
-club: 'Club Cyber Security',
+    lieu: 'Salle polyvalente',
 
-date: new Date('2027-01-05T11:00:00'),
+    capacite: 50,
 
-lieu: 'ISET Radès',
+    placesReservees: 35,
 
-capacite: 80,
+    gratuit: true,
+  },
 
-placesReservees: 30,
+  {
+    id: 8,
 
-gratuit: false
+    titre: 'Sortie à Hammamet',
 
-},
+    description: 'Une journée de découverte à Hammamet.',
 
-{
+    categorie: 'sortie',
 
-id: 7,
+    club: 'Club Culturel',
 
-titre: 'Tournoi de jeux vidéo',
+    date: new Date('2027-01-10T07:00:00'),
 
-description: 'Un tournoi gaming entre les étudiants.',
+    lieu: 'Hammamet',
 
-categorie: 'competition',
+    capacite: 30,
 
-club: 'Club Gaming',
+    placesReservees: 15,
 
-date: new Date('2026-11-15T14:00:00'),
-
-lieu: 'Salle polyvalente',
-
-capacite: 50,
-
-placesReservees: 35,
-
-gratuit: true
-
-},
-
-{
-
-id: 8,
-
-titre: 'Sortie à Hammamet',
-
-description: 'Une journée de découverte à Hammamet.',
-
-categorie: 'sortie',
-
-club: 'Club Culturel',
-
-date: new Date('2027-01-10T07:00:00'),
-
-lieu: 'Hammamet',
-
-capacite: 30,
-
-placesReservees: 15,
-
-gratuit: false
-
-}
-
+    gratuit: false,
+  },
+  {
+    id: 9,
+    titre: 'Journée de nettoyage du campus',
+    description: 'Une journée collective pour nettoyer et embellir les espaces du campus.',
+    categorie: 'sortie',
+    club: 'Club Environnement',
+    date: new Date('2027-01-18T09:00:00'),
+    lieu: 'Campus ISET Radès',
+    capacite: 40,
+    placesReservees: 28,
+    gratuit: true,
+  },
+  {
+    id: 10,
+    titre: 'Atelier photographie mobile',
+    description:
+      'Un atelier pratique pour apprendre les bases de la photographie avec un téléphone.',
+    categorie: 'atelier',
+    club: 'Club Culturel',
+    date: new Date('2027-01-26T14:00:00'),
+    lieu: 'Maison des étudiants',
+    capacite: 25,
+    placesReservees: 21,
+    gratuit: true,
+  },
 ];

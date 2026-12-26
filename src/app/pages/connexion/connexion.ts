@@ -8,7 +8,7 @@ import { Utilisateur } from '../../models/models';
   standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './connexion.html',
-  styleUrl: './connexion.css'
+  styleUrl: './connexion.css',
 })
 export class Connexion {
   private fb = inject(FormBuilder);
@@ -18,7 +18,7 @@ export class Connexion {
   erreur = false;
   formulaire = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    motDePasse: ['', Validators.required]
+    motDePasse: ['', Validators.required],
   });
   connecter(): void {
     this.formulaire.markAllAsTouched();
@@ -30,20 +30,18 @@ export class Connexion {
     if (email === 'etudiant@iset.tn' && motDePasse === 'etudiant123') {
       utilisateur = {
         email: 'etudiant@iset.tn',
-        nom: 'Etudiant',
-        role: 'etudiant'
+        nom: 'Ali Etudiant',
+        role: 'etudiant',
       };
     } else if (email === 'club@iset.tn' && motDePasse === 'club123') {
       utilisateur = {
         email: 'club@iset.tn',
-        nom: 'Club',
-        role: 'organisateur'
+        nom: 'Club Informatique',
+        role: 'organisateur',
       };
     }
     if (utilisateur) {
       this.session.connecter(utilisateur);
-      console.log('Utilisateur connecté:', utilisateur);
-console.log('Est organisateur:', this.session.estOrganisateur());
       this.erreur = false;
       const retour = this.route.snapshot.queryParamMap.get('retour') || '/evenements';
       this.router.navigateByUrl(retour);

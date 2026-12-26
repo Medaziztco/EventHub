@@ -1,9 +1,20 @@
 <header>
   <h2>EventHub</h2>
   <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
-    @if (utilisateur()?.role === 'organisateur') {
-      <a routerLink="/organisateur/nouveau" routerLinkActive="active">Nouvel événement</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Accueil</a
+    >
+    @if (utilisateur(); as utilisateurConnecte) {
+      <a routerLink="/mes-reservations" routerLinkActive="active">
+        Mes réservations ({{ nombreReservations() }})
+      </a>
+      @if (utilisateurConnecte.role === 'organisateur') {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="active">Nouvel événement</a>
+      }
+      <span>{{ utilisateurConnecte.nom }}</span>
+      <button type="button" (click)="deconnecter()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="active">Connexion</a>
     }
   </nav>
 </header>

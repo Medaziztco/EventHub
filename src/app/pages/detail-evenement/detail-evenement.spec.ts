@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { DetailEvenement } from './detail-evenement';
 
 describe('DetailEvenement', () => {
@@ -8,9 +9,11 @@ describe('DetailEvenement', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DetailEvenement],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DetailEvenement);
+    fixture.componentRef.setInput('id', '1');
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
